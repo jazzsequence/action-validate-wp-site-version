@@ -29,7 +29,7 @@ main() {
         
         if [[ "${APPLY_UPSTREAM_UPDATES}" == 'true' ]]; then
             echo "Applying upstream updates..."
-            terminus upstream:updates:apply
+            terminus upstream:updates:apply "${PANTHEON_SITE}"."${PANTHEON_ENV}"
         else
             echo "❌ Apply upstream updates not requested. Installed WordPress version is out of date. You should update WordPress. Exiting."
             exit 1

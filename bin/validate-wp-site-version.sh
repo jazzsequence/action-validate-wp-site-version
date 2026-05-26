@@ -28,6 +28,9 @@ main() {
         echo "Installed WordPress version (${INSTALLED_WP_VERSION}) is less than the current WordPress version (${CURRENT_WP_VERSION})"
         
         if [[ "${APPLY_UPSTREAM_UPDATES}" == 'true' ]]; then
+            echo "Switching to git mode to apply upstream updates..."
+            terminus connection:set git "${PANTHEON_SITE}"."${PANTHEON_ENV}"
+        
             echo "Applying upstream updates..."
             terminus upstream:updates:apply "${PANTHEON_SITE}"."${PANTHEON_ENV}"
         else

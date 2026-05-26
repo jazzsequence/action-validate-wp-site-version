@@ -29,7 +29,7 @@ main() {
         
         if [[ "${APPLY_UPSTREAM_UPDATES}" == 'true' ]]; then
             echo "Switching to git mode to apply upstream updates..."
-            terminus connection:set git "${PANTHEON_SITE}"."${PANTHEON_ENV}"
+            terminus connection:set "${PANTHEON_SITE}" git
         
             echo "Applying upstream updates..."
             terminus upstream:updates:apply "${PANTHEON_SITE}"."${PANTHEON_ENV}"

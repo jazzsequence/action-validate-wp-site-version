@@ -11,7 +11,7 @@ jobs:
     name: Test - Apply Upstream Updates (Success)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Validate WordPress version with upstream updates
         uses: ./
         with:
@@ -26,7 +26,7 @@ jobs:
     env:
       SITE: cxr-fixture-validate-wp-site-version
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set multidev name
         run: echo "MULTIDEV=ci-$(date +%s | cut -c3-)" >> "$GITHUB_ENV"
       - name: Setup PHP
